@@ -1,0 +1,13 @@
+[submodule "external/llrp"]
+	path = external/llrp
+	url = https://github.com/MicheleCedolin/Latency-Location-Routing-Problem.git
+[submodule "external/clrp"]
+	path = external/clrp
+	url = https://github.com/MicheleCedolin/CLRP.git
+[submodule "external/vrp-core"]
+	path = external/vrp-core
+	url = https://github.com/MicheleCedolin/VRP-Learn-core.git
+[submodule "external/ccvrp"]
+	path = external/ccvrp
+	url = https://github.com/DigiOpt/CCVRP.git
+	branch = heuristics-engine

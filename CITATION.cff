@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Paralel-Metaheuristics-: parallel metaheuristics for location-routing problems"
+type: software
+authors:
+  - family-names: Cedolin
+    given-names: Michele
+    orcid: "https://orcid.org/0000-0003-2397-0010"
+    affiliation: "College of Engineering and Technology, American University of the Middle East, Kuwait"
+license: MIT
+repository-code: "https://github.com/MicheleCedolin/Paralel-Metaheuristics-"
