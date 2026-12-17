@@ -3,6 +3,7 @@
 CXX      ?= g++
 CXXFLAGS ?= -O2 -std=c++17 -ffp-contract=off -Wall -Wextra -Iinclude
 CLRP_ROOT ?= ../external/clrp
+JOBS ?= 4
 
 BIN = bin/pm_verify bin/test_common
 HDR = $(wildcard include/pm/*.hpp)
@@ -21,7 +22,7 @@ test: all
 	bin/test_common $(CLRP_ROOT)
 
 cross-check: all
-	python3 -I tests/cross_check_engine.py --clrp-root $(CLRP_ROOT) --verify bin/pm_verify
+	python3 -I tests/cross_check_engine.py --clrp-root $(CLRP_ROOT) --verify bin/pm_verify --jobs $(JOBS)
 
 clean:
 	rm -rf bin

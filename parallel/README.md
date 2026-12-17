@@ -49,17 +49,19 @@ bin/pm_verify ../external/clrp/data/instances/coord20-5-1.dat ../external/clrp/d
   with the separately stored metadata `external/clrp/data/instances.json` (coordinates to 1e-5, because the `.dat` files of
   the T set store float32 values such as 88.900002 for 88.9; all other fields exactly).
 * `make cross-check` (`tests/cross_check_engine.py`): the engine solves 21 instances (two per size class of each family) with
-  the 7 heuristic settings of `external/clrp/engine/tests/native_vs_wasm.py` and seeds 1-2, fixed trial counts; every
+  the 7 heuristic settings of `external/clrp/engine/tests/native_vs_wasm.py` (the GA setting only up to 50 customers, because
+  it takes more than 10 minutes per instance from about 90 customers on) and seeds 1-2, fixed trial counts; every
   solution file is checked by `pm_verify`. Pass: every solution feasible and its recomputed objective equal to the
-  engine's (relative tolerance 1e-9). `--quick` uses 4 instances (about 2 minutes on one core).
+  engine's (relative tolerance 1e-9). `--quick` uses 4 instances; `--jobs N` runs N engine runs at a time (the runs are
+  independent, so the result does not depend on N).
 
 Results on the reference machine of `README.md`, Section 6 (2026-12-17): `TEST_COMMON: ALL OK` (255 checks);
-cross-check: see the table below.
+cross-check: table below.
 
 | Check | Instances | Solutions | Result | Time |
 |---|---|---|---|---|
-| `cross_check_engine.py --quick` | 4 | 56 | 56 of 56 feasible and equal in cost | 1 min 52 s |
-| `cross_check_engine.py` | 21 | 294 | (pending) | |
+| `cross_check_engine.py --quick --jobs 4` | 4 | 52 | 52 of 52 feasible and equal in cost | 22 s |
+| `cross_check_engine.py --jobs 4` (`make cross-check`) | 21 | 266 | 266 of 266 feasible and equal in cost | 6 min 43 s |
 
 ## Next phases
 

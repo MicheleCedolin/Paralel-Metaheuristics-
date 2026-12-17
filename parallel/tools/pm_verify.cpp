@@ -22,13 +22,13 @@ int main(int argc, char** argv) {
         pm::ClrpSolution s = pm::read_solution_json(argv[2], &stored);
         pm::CheckReport R = pm::check(I, s);
         std::printf("instance %s n %d m %d routes %d open_depots %zu\n", I.name.c_str(), I.n, I.m, R.cost.routes, R.cost.open.size());
-        std::printf("opening %.6f vehicle %.6f routing %.6f objective %.6f\n", R.cost.opening, R.cost.vehicle, R.cost.routing, R.cost.total());
+        std::printf("opening %.17g vehicle %.17g routing %.17g objective %.17g\n", R.cost.opening, R.cost.vehicle, R.cost.routing, R.cost.total());
         for (auto& e : R.errors) std::printf("ERROR %s\n", e.c_str());
         bool agree = true;
         if (!std::isnan(stored)) {
             const double diff = std::fabs(stored - R.cost.total());
             agree = diff <= tol * std::max(1.0, std::fabs(stored));
-            std::printf("stored_objective %.6f difference %.3g %s\n", stored, diff, agree ? "AGREE" : "DISAGREE");
+            std::printf("stored_objective %.17g difference %.3g %s\n", stored, diff, agree ? "AGREE" : "DISAGREE");
         }
         std::printf("%s\n", R.ok && agree ? "VERIFY: OK" : "VERIFY: FAILED");
         return R.ok && agree ? 0 : 1;
