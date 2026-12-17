@@ -24,6 +24,10 @@ step "ccvrp: engine tests, C++ ports vs JavaScript engine"
   && for p in sisr alns ccvrp; do g++ -O2 -std=c++17 -o cpp/build/$p cpp/$p.cpp; done \
   && node tests/cpp_methods.cjs | tail -1 )
 
+step "parallel: common CLRP layer, unit tests and quick cross-check against the CLRP engine"
+( cd "$ROOT/parallel" && make -s all && make -s test | tail -1 \
+  && python3 -I tests/cross_check_engine.py --clrp-root ../external/clrp --verify bin/pm_verify --quick | tail -1 )
+
 step "ccvrp: data check (1 error expected: Li_23_640 is infeasible as distributed, see external/ccvrp/data/README.md)"
 ( cd "$ROOT/external/ccvrp" && python3 scripts/validate_data.py | tail -2 ) || true
 

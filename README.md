@@ -13,7 +13,11 @@ one seed per core, is the *baseline* of every comparison, not a method of this r
 
 **Status (2026-12-17).** The repository currently holds the sequential code bases the designs start from (as pinned git
 submodules), a single script that rebuilds and checks all of them, and an inventory of the code. The parallel code goes into
-`parallel/`; it is not written yet.
+`parallel/`.
+
+**Scope of the current study.** The capacitated location-routing problem (CLRP) with the CVRP as its lower level
+(`parallel/README.md`). The other problems listed above are outside this study, except for a possible short section on
+generalisation.
 
 ---
 

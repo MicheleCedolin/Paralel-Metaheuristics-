@@ -2,3 +2,4 @@ build/
 *.o
 results/
 __pycache__/
+parallel/bin/
