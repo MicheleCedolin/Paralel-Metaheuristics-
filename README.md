@@ -40,7 +40,7 @@ results does not move. A pin is changed only on purpose, in its own commit, and 
 | Submodule | Repository | Pinned commit | Reference |
 |---|---|---|---|
 | `external/llrp` | MicheleCedolin/Latency-Location-Routing-Problem | `cabfde8` | `main` of 2026-11-29; companion code of a manuscript under review |
-| `external/clrp` | MicheleCedolin/CLRP | `d0b6d3e` | `main` of 2026-12-16; software DOI [10.5281/zenodo.25152397](https://doi.org/10.5281/zenodo.25152397) (concept) |
+| `external/clrp` | MicheleCedolin/CLRP | `cc8cd07` | `main` of 2026-12-17 (differs from `d0b6d3e` of 2026-12-16 only by one removed instructions file); software DOI [10.5281/zenodo.25152397](https://doi.org/10.5281/zenodo.25152397) (concept) |
 | `external/vrp-core` | MicheleCedolin/VRP-Learn-core | `8a8bff6` | release `v1.0.0`, DOI [10.5281/zenodo.24906795](https://doi.org/10.5281/zenodo.24906795) |
 | `external/ccvrp` | DigiOpt/CCVRP | `7bee181` | branch `heuristics-engine` of 2026-12-17 (work in progress) |
 
